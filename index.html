@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dark/Light Mode Toggle</title>
+  <style>
+    /* Default is dark mode */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f0f;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* Light mode styles applied to body */
+    body.light {
+      background: #f0f0f0;
+      color: #111;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    /* Light mode paragraph color */
+    body.light p {
+      color: #555;
+    }
+
+    /* The toggle button */
+    .toggle-btn {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #6e40f3, #00d4ff);
+      color: white;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Card below the button */
+    .card {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: background 0.4s, border 0.4s;
+    }
+
+    body.light .card {
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Hello, I'm Fitsum </h1>
+    <p>Software Engineering Student | Python & Java Developer</p>
+
+    <!-- Button calls toggleMode() when clicked -->
+    <button class="toggle-btn" onclick="toggleMode()">
+      Switch to Light Mode
+    </button>
+
+    <div class="card">
+      <h2>My Goal </h2>
+      <p>
+        Building real projects every day to become
+        a professional Python developer.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // This function switches between dark and light mode
+    function toggleMode() {
+      // Get the body element
+      const body = document.body;
+
+      // Get the button element
+      const btn = document.querySelector('.toggle-btn');
+
+      // Toggle the 'light' class on body
+      body.classList.toggle('light');
+
+      // Change button text based on current mode
+      if (body.classList.contains('light')) {
+        btn.textContent = '🌙 Switch to Dark Mode';
+      } else {
+        btn.textContent = '☀️ Switch to Light Mode';
+      }
+    }
+  </script>
+
+</body>
+</html>
